@@ -153,7 +153,7 @@ highB = \markup \center-align \line {
         \translate #'(0 . 1) \override #'(size . 0.6) \woodwind-diagram #'flute #'(
             (lh . (b))
             (cc . (one three))
-            (rh . (dis ees))
+            (rh . (dis))
         )
         \huge " B"
     } 
