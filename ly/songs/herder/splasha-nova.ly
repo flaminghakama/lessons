@@ -14,10 +14,10 @@ killPreview ; rm splasha-nova*pdf ;  lilypond ly/songs/herder/splasha-nova.ly  ;
 killPreview
 rm splasha-nova*pdf
 lilypond ly/songs/herder/splasha-nova.ly
-mv splasha-nova*.pdf pdf/songs/paul
+mv splasha-nova*.pdf pdf/songs/herder   
 for file in pdf/songs/herder/splasha-nova*.pdf ; do op $file ; done  
 
-git add . ; git commit -m"single and double page versions" ; git push 
+git add . ; git commit -m"first Carl tune" ; git push 
 lynx http://altjazz.org/cgi-bin/pullLessons.pl
 
 %}

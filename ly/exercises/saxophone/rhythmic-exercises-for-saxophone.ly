@@ -1,22 +1,28 @@
-\version "2.19.15"
+\version "2.24.3"
 \include "english.ly"
 
 titleLeft = "Rhythmic Exercises"
 titleRight = "for Saxophone"
-title = "Rhythmic Exercises for Saxophone"
-composerName = "D. Elaine Alt"
-\include "../scores/flaming-libs/flaming-paper.ily"
-\include "../scores/flaming-libs/flaming-chords.ily"
-\include "../scores/flaming-libs/flaming-markup.ily"
-\include "../scores/flaming-libs/flaming-chords.ily"
+titleFull = "Rhythmic Exercises for Saxophone"
+composerName = "Elaine Alt"
+arranger = ""
+copyright = \markup \center-column { " "  \tiny "copyright © 2019-2026 Elaine Paul" } 
+
+\include "../../../../engraving/flaming-libs/flaming-standard.ily"
+\include "../../../../engraving/flaming-libs/flaming-chords.ily"
+\include "../../../../engraving/flaming-libs/flaming-fonts.ily"
 
 %{
+killPreview ; rm rhythmic-exercises-for-saxophone*.pdf ; lilypond ly/exercises/saxophone/rhythmic-exercises-for-saxophone.ly ; op rhythmic-exercises-for-saxophone.pdf 
 
-rm rhythmic-exercises-for-saxophone.pdf
-lilypond ly/exercises/saxophone/rhythmic-exercises-for-saxophone.ly 
-#python ~/git/part-format/bookify-7page.py rhythmic-exercises-for-saxophone.pdf rhythmic-exercises-for-saxophone-printable.pdf automatic
+rm rhythmic-exercises-for-saxophone*.pdf
+lilypond ly/exercises/saxophone/rhythmic-exercises-for-saxophone.ly
 mv rhythmic-exercises-for-saxophone.pdf pdf/exercises/saxophone
-#mv rhythmic-exercises-for-saxophone-printable.pdf pdf/printable
+op pdf/exercises/saxophone/rhythmic-exercises-for-saxophone.pdf
+
+./bin/createIndexes.sh
+git add . ; git commit -m"refactoring" ; git push 
+lynx http://altjazz.org/cgi-bin/pullLessons.pl
 
 %}
 
@@ -24,9 +30,8 @@ mv rhythmic-exercises-for-saxophone.pdf pdf/exercises/saxophone
 \header {
     source = ""
     style = ""
-    copyright = \markup \center-column { " "  \tiny "copyright © 2019 D. Elaine Alt" } 
     lastupdated = ""
-    title = \markup { \italic \fontsize #4 \bold { \title }  }
+    title = \markup { \italic \fontsize #4 \bold { \titleFull }  }
     poet = ""
     composer = \markup \italic \composerName
     tagline = ""
@@ -35,11 +40,11 @@ mv rhythmic-exercises-for-saxophone.pdf pdf/exercises/saxophone
 
 \paper {
 
-    top-margin = #2
+    top-margin = #4
     right-margin = #14
 
     % First page spacing after header
-    markup-system-spacing.padding = #0
+    markup-system-spacing.padding = #2
 
     % Subsequent page spacing after header
     top-system-spacing.minimum-distance = #14
@@ -63,17 +68,8 @@ mv rhythmic-exercises-for-saxophone.pdf pdf/exercises/saxophone
 }
 
 %BodoniClassicChancery" 
-\include "../scores/flaming-libs/flaming-fonts.ily"
 \include "ly/ily/layout.ily"
 
-\include "ly/notes/rhythms-eighths.ily"
-\include "ly/notes/rhythms-syncopated-straight.ily"
-\include "ly/notes/rhythms-careless-whisper.ily"
-\include "ly/notes/rhythms-syncopation.ily"
-\include "ly/notes/rhythms-sixteenths.ily"
-
-
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \layout { 
     \context {
@@ -84,6 +80,16 @@ mv rhythmic-exercises-for-saxophone.pdf pdf/exercises/saxophone
     }
 }
 
+\include "ly/notes/rhythms/rhythms-eighths.ily"
+\include "ly/notes/rhythms/rhythms-syncopated-straight.ily"
+\include "ly/notes/rhythms/rhythms-careless-whisper.ily"
+\include "ly/notes/rhythms/rhythms-syncopation.ily"
+\include "ly/notes/rhythms/rhythms-sixteenths.ily"
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
 \book { 
     \paper {
         print-all-headers = ##t
@@ -92,10 +98,10 @@ mv rhythmic-exercises-for-saxophone.pdf pdf/exercises/saxophone
         title = \title
     }
 
-    \bookpart { 
-        \include "../scores/flaming-libs/flaming-title-page.ily"
-        \markup \title-page-markup "Saxophone" \composerName \title
-    }
+    % \bookpart { 
+    %     \include "../scores/flaming-libs/flaming-title-page.ily"
+    %     \markup \title-page-markup "Saxophone" \composerName \title
+    % }
 
    \include "ly/bookparts/rhythm/saxophone/rhythms-eighths-introduction.ily"
    \include "ly/bookparts/rhythm/saxophone/rhythms-eighths.ily"
@@ -103,6 +109,4 @@ mv rhythmic-exercises-for-saxophone.pdf pdf/exercises/saxophone
    \include "ly/bookparts/rhythm/saxophone/rhythms-careless-whisper.ily"
    \include "ly/bookparts/rhythm/saxophone/rhythms-syncopation.ily"
    \include "ly/bookparts/rhythm/saxophone/rhythms-sixteenths.ily"
- 
-
 }

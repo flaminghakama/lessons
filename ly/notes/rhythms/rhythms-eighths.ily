@@ -1,3 +1,5 @@
+\version "2.18.0"
+
 rhythmsEighthsExerciseOneMajor = \relative c'' { 
     \key g \major
     \time 4/4

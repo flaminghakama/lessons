@@ -1,3 +1,4 @@
+\version "2.18.0"
 
 alternateFingering = <>^\markup \raise #0.2 { \fontsize #5 \bold "+" }
 

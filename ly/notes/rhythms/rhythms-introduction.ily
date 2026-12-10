@@ -1,3 +1,5 @@
+\version "2.18.0"
+
 rhythmsIntroductionExerciseOneMajor = \relative c' { 
     \key c \major
     \time 4/4
@@ -38,7 +40,7 @@ rhythmsIntroductionExerciseFiveMajor = \relative c' {
 rhythmsIntroductionExerciseSixMajor = \relative c' { 
     \key g \major
     \time 4/4
-    e2 g | r b | d r | fs g | R1 | \break 
+    d2 g | r b | d r | fs g | R1 | \break 
     fs2 d | c a | r fs | g d' | g, d | g1 
     \bar "|." 
 }

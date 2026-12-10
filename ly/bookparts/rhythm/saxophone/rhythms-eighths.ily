@@ -1,12 +1,16 @@
+\version "2.24.0"
+
     \bookpart {
 
         \header {
-            subtitle = "Eighth Note Rhythms"
+            title = ""
+            subtitle = "Eighth Note Rhythms (Transposed)"
+            composer = ""
         }
         \score {
             << 
                 \override Score.RehearsalMark.self-alignment-X = #LEFT
-                \override Score.RehearsalMark #'extra-offset = #'( -3 . 2 )
+                \override Score.RehearsalMark.extra-offset = #'( -3 . 2 )
                 \new Staff \transpose g, af { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsEighthsExerciseOneMajor
@@ -23,7 +27,7 @@
         \score {
             << 
                 \override Score.RehearsalMark.self-alignment-X = #LEFT
-                \override Score.RehearsalMark #'extra-offset = #'( -3 . 2 )
+                \override Score.RehearsalMark.extra-offset = #'( -3 . 2 )
                 \new Staff \transpose g bf { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsEighthsExerciseTwoMajor
@@ -40,7 +44,7 @@
         \score {
             << 
                 \override Score.RehearsalMark.self-alignment-X = #LEFT
-                \override Score.RehearsalMark #'extra-offset = #'( -3 . 2 )
+                \override Score.RehearsalMark.extra-offset = #'( -3 . 2 )
                 \new Staff \transpose g, df { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsEighthsExerciseThreeMajor 
@@ -57,7 +61,7 @@
         \score {
             << 
                 \override Score.RehearsalMark.self-alignment-X = #LEFT
-                \override Score.RehearsalMark #'extra-offset = #'( -3 . 2 )
+                \override Score.RehearsalMark.extra-offset = #'( -3 . 2 )
                 \new Staff \transpose g, fs { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsEighthsExerciseFourMajor 
@@ -74,7 +78,7 @@
         \score {
             << 
                 \override Score.RehearsalMark.self-alignment-X = #LEFT
-                \override Score.RehearsalMark #'extra-offset = #'( -3 . 2 )
+                \override Score.RehearsalMark.extra-offset = #'( -3 . 2 )
                 \new Staff \transpose c fs { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsEighthsExerciseSixMajor 
@@ -91,7 +95,7 @@
         \score {
             << 
                 \override Score.RehearsalMark.self-alignment-X = #LEFT
-                \override Score.RehearsalMark #'extra-offset = #'( -3 . 2 )
+                \override Score.RehearsalMark.extra-offset = #'( -3 . 2 )
                 \new Staff \transpose fs bs { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsEighthsExerciseSevenMajor 
@@ -108,7 +112,7 @@
         \score {
             << 
                 \override Score.RehearsalMark.self-alignment-X = #LEFT
-                \override Score.RehearsalMark #'extra-offset = #'( -3 . 2 )
+                \override Score.RehearsalMark.extra-offset = #'( -3 . 2 )
                 \new Staff \transpose g, e { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsEighthsExerciseFiveMajor 

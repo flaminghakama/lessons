@@ -1,4 +1,4 @@
-\version "2.19.15"
+\version "2.24.3"
 \include "english.ly"
 
 titleLeft = "Rhythmic Exercises"
@@ -81,12 +81,16 @@ lynx http://altjazz.org/cgi-bin/pullLessons.pl
 }
 
 \header { 
-    instrumentName = "Flute"
     poet = \instrumentName
 }
 
 
 \include "ly/notes/rhythms/rhythms-introduction.ily"
+\include "ly/notes/rhythms/rhythms-eighths.ily"
+% \include "ly/notes/rhythms/rhythms-syncopated-straight.ily"
+% \include "ly/notes/rhythms/rhythms-careless-whisper.ily"
+\include "ly/notes/rhythms/rhythms-syncopation.ily"
+\include "ly/notes/rhythms/rhythms-sixteenths.ily"
 
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -109,9 +113,13 @@ lynx http://altjazz.org/cgi-bin/pullLessons.pl
 
     % \bookpart { 
     %     \include "../scores/flaming-libs/flaming-title-page.ily"
-    %     \markup \title-page-markup "Saxophone" \composerName \title
+    %     \markup \title-page-markup "Flute" \composerName \title
     % }
 
    \include "ly/bookparts/rhythm/flute/rhythms-introduction.ily"
-
+   \include "ly/bookparts/rhythm/flute/rhythms-eighths.ily"
+   % \include "ly/bookparts/rhythm/flute/rhythms-syncopated-straight.ily"
+   % \include "ly/bookparts/rhythm/flute/rhythms-careless-whisper.ily"
+   \include "ly/bookparts/rhythm/flute/rhythms-syncopation.ily"
+   \include "ly/bookparts/rhythm/flute/rhythms-sixteenths.ily"
 }

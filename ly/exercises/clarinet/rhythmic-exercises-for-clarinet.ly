@@ -1,35 +1,37 @@
-\version "2.24.0"
+\version "2.24.3"
+\include "english.ly"
 
 titleLeft = "Rhythmic Exercises"
 titleRight = "for Clarinet"
 titleFull = "Rhythmic Exercises for Clarinet"
 composerName = "Elaine Alt"
 arranger = ""
-copyright = ""
-
-%{
-
-killPreview; rm rhythmic-exercises-for-clarinet.pdf ; lilypond ly/exercises/clarinet/rhythmic-exercises-for-clarinet.ly ; op rhythmic-exercises-for-clarinet.pdf
-
-killPreview
-rm rhythmic-exercises-for-clarinet.pdf
-lilypond ly/exercises/clarinet/rhythmic-exercises-for-clarinet.ly 
-mv rhythmic-exercises-for-clarinet.pdf pdf/exercises/clarinet
-op pdf/exercises/clarinet/rhythmic-exercises-for-clarinet.pdf
-
-%}
+copyright = \markup \center-column { " "  \tiny "copyright © 2024-2026 Elaine Paul" } 
 
 \include "../../../../engraving/flaming-libs/flaming-standard.ily"
 \include "../../../../engraving/flaming-libs/flaming-chords.ily"
 \include "../../../../engraving/flaming-libs/flaming-fonts.ily"
 
+%{
+killPreview ; rm rhythmic-exercises-for-clarinet*.pdf ; lilypond ly/exercises/clarinet/rhythmic-exercises-for-clarinet.ly ; op rhythmic-exercises-for-clarinet.pdf 
+
+rm rhythmic-exercises-for-clarinet*.pdf
+lilypond ly/exercises/clarinet/rhythmic-exercises-for-clarinet.ly
+mv rhythmic-exercises-for-clarinet.pdf pdf/exercises/clarinet
+op pdf/exercises/clarinet/rhythmic-exercises-for-clarinet.pdf
+
+./bin/createIndexes.sh
+git add . ; git commit -m"refactoring" ; git push 
+lynx http://altjazz.org/cgi-bin/pullLessons.pl
+
+%}
+
 
 \header {
     source = ""
     style = ""
-    copyright = \markup \center-column { " "  \tiny "copyright © 2024 Elaine Paul" } 
     lastupdated = ""
-    title = \markup { \italic \fontsize #4 \bold { \title }  }
+    title = \markup { \italic \fontsize #4 \bold { \titleFull }  }
     poet = ""
     composer = \markup \italic \composerName
     tagline = ""
@@ -38,11 +40,11 @@ op pdf/exercises/clarinet/rhythmic-exercises-for-clarinet.pdf
 
 \paper {
 
-    top-margin = #2
+    top-margin = #4
     right-margin = #14
 
     % First page spacing after header
-    markup-system-spacing.padding = #0
+    markup-system-spacing.padding = #2
 
     % Subsequent page spacing after header
     top-system-spacing.minimum-distance = #14
@@ -68,14 +70,6 @@ op pdf/exercises/clarinet/rhythmic-exercises-for-clarinet.pdf
 %BodoniClassicChancery" 
 \include "ly/ily/layout.ily"
 
-\include "ly/notes/rhythms-eighths.ily"
-\include "ly/notes/rhythms-syncopated-straight.ily"
-\include "ly/notes/rhythms-careless-whisper.ily"
-\include "ly/notes/rhythms-syncopation.ily"
-\include "ly/notes/rhythms-sixteenths.ily"
-
-
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \layout { 
     \context {
@@ -85,6 +79,19 @@ op pdf/exercises/clarinet/rhythmic-exercises-for-clarinet.pdf
         }
     }
 }
+
+\header { 
+    poet = \instrumentName
+}
+
+\include "ly/notes/rhythms/rhythms-eighths.ily"
+\include "ly/notes/rhythms/rhythms-syncopated-straight.ily"
+\include "ly/notes/rhythms/rhythms-careless-whisper.ily"
+\include "ly/notes/rhythms/rhythms-syncopation.ily"
+\include "ly/notes/rhythms/rhythms-sixteenths.ily"
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \book { 
     \paper {

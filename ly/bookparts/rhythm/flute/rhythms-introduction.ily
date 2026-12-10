@@ -53,7 +53,7 @@
 
         \score {
             << 
-                \new Staff \transpose g g { 
+                \new Staff \transpose g, c { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsIntroductionExerciseFourMajor 
                 }
@@ -63,13 +63,13 @@
                 subtitle = ""
                 composer = ""
                 poet = ""
-                piece = "4."
+                piece = "4. C Major"
             }
         }
 
         \score {
             << 
-                \new Staff \transpose g g { 
+                \new Staff \transpose g a { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsIntroductionExerciseFiveMajor 
                 }
@@ -79,13 +79,13 @@
                 subtitle = ""
                 composer = ""
                 poet = ""
-                piece = "5."
+                piece = "5. A Major"
             }
         }
 
         \score {
             << 
-                \new Staff \transpose g g { 
+                \new Staff \transpose g bf { 
                     \include "ly/ily/staff-properties.ily"
                     \rhythmsIntroductionExerciseSixMajor 
                 }
@@ -95,7 +95,7 @@
                 subtitle = ""
                 composer = ""
                 poet = ""
-                piece = "6."
+                piece = "6. Bb Major"
             }
         }
 
