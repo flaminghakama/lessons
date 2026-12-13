@@ -104,7 +104,7 @@ chordsSongTop = \chordmode {
 
     s1.*12
 }
-chordsSongShorterMid = \chordmode { 
+chordsSongShorterHandMid = \chordmode { 
     \set chordChanges = ##f
     \set chordNameExceptions = #flamingChordExceptions
     \set noChordSymbol = ##f
@@ -116,6 +116,19 @@ chordsSongShorterMid = \chordmode {
     c1.:m9 | s | s | s | 
     f1.:m9.13 | s | c:m9 | s | 
     fs2.:m9 b:aug7.9+ | e:7.9+ a:1.3.5+.7.9+.11+ | c1.:m9 | s |
+}
+chordsSongRealBookMid = \chordmode { 
+    \set chordChanges = ##f
+    \set chordNameExceptions = #flamingChordExceptions
+    \set noChordSymbol = ##f
+
+    s1*2
+
+    s1.*2
+
+    c1.:m9 | s | s | s | 
+    f1.:m9.13 | s | c:m9 | s | 
+    fs2.:m7.5-.9 f:13.11+ | e:9.5- a:aug7.9+ | c1.:m9 | s |
 }
 chordsSongLevinMid = \chordmode { 
     \set chordChanges = ##f
@@ -141,7 +154,7 @@ chordsSongTopForFlats = \chordmode {
 
     s1.*12
 }
-chordsSongShorterMidForFlats = \chordmode { 
+chordsSongShorterHandMidForFlats = \chordmode { 
     \set chordChanges = ##f
     \set chordNameExceptions = #flamingChordExceptions
     \set noChordSymbol = ##f
@@ -188,6 +201,29 @@ melody = {
         b'4 4 4  8 d ~ 4. g,8 | 
         bf2. \glissando g4 ~ 8 [ c g fs ] | 
         f1. | 
+        R1.
+    }
+}
+harmony = {
+    \relative c'' {
+        e8. 16 r e r8 e8 ds b cs | 
+        d8. 16 r d r8 d8 [ cs ] a r |
+    }
+    s1.*2
+    \relative c'' {
+        
+        f4 4 4  8 g ~ 4. ef8 | 
+        \tuplet 5/6 { f8 ef d c a ~ } 2 g4 | 
+        R1.*2 
+
+        f'4 4 4  8 g ~ 4. a8 | 
+        \tuplet 5/6 { bf8 a g f d ~ } 2 c4 | 
+        \tuplet 5/6 { f8 ef d c a ~ } 2 g4 | 
+        R1.
+
+        fs'4 4 4  f8 a ~ 4.   | 
+        fs2. \glissando d2 d8 df | 
+        c1. | 
         R1.
     }
 }
@@ -243,7 +279,7 @@ bassLick = \relative c {
     c4 g' c ef2 ~ 8 g, | 
 }
 bassLickSub = \relative c { 
-    c4 f c' ef2 ~ 8 f, | 
+    c4 f c' ef2 ~ 8 g, | 
 }
 bassLickTurnaround = \relative c { 
     c4 g' c e ~ 8 c g e | 
@@ -305,7 +341,7 @@ bassline = {
             }
             \new ChordNames \transpose c c  { 
                 \include "ly/ily/chord-names-properties.ily"
-                \chordsSongShorterMid
+                \chordsSongShorterHandMid
             }
             \new Staff \transpose c c { 
                 \include "ly/ily/staff-properties.ily"
@@ -341,7 +377,7 @@ bassline = {
             }
             \new ChordNames \transpose c c  { 
                 \include "ly/ily/chord-names-properties.ily"
-                \chordsSongShorterMidForFlats
+                \chordsSongShorterHandMidForFlats
             }
             \new Staff \transpose c c { 
                 \include "ly/ily/staff-properties.ily"
@@ -376,7 +412,7 @@ bassline = {
             }
             \new ChordNames \transpose c c  { 
                 \include "ly/ily/chord-names-properties.ily"
-                \chordsSongShorterMidForFlats
+                \chordsSongShorterHandMidForFlats
             }
             \new Staff \transpose c c { 
                 \include "ly/ily/staff-properties.ily"
@@ -388,8 +424,6 @@ bassline = {
         >>
     }
 }
-
-
 
 
 \book {
@@ -497,3 +531,111 @@ bassline = {
         >>
     }
 }
+
+
+\book {
+  \bookOutputSuffix "Standard-turnaround-for-C"
+    \header {
+        poet = "Concert Lead Sheet"
+        subtitle = "(Standard turnaround)"
+        instrumentName = \poet
+    }
+    \score {
+        \new StaffGroup \transpose c c <<
+            \new ChordNames \transpose c c  { 
+                \include "ly/ily/chord-names-properties.ily"
+                \chordsSongTop
+            }
+            \new Staff \transpose c c { 
+                \include "ly/ily/staff-properties.ily"
+                <<
+                    \structure
+                    \melody
+                >>
+            }
+            \new ChordNames \transpose c c  { 
+                \include "ly/ily/chord-names-properties.ily"
+                \chordsSongRealBookMid
+            }
+            \new Staff \transpose c c { 
+                \include "ly/ily/staff-properties.ily"
+                \clef bass
+                <<
+                    \structure
+                    \bassline
+                >>
+            }
+        >>
+    }
+}
+
+\book {
+  \bookOutputSuffix "Standard-turnaround-for-Bb"
+    \header {
+        poet = "Bb Lead Sheet"
+        subtitle = "(Standard turnaround)"
+        instrumentName = \poet
+    }
+    \score {
+        \new StaffGroup \transpose bf, c <<
+            \new ChordNames \transpose c c  { 
+                \include "ly/ily/chord-names-properties.ily"
+                \chordsSongTopForFlats
+            }
+            \new Staff \transpose c c { 
+                \include "ly/ily/staff-properties.ily"
+                <<
+                    \structure
+                    \melodyForBb
+                >>
+            }
+            \new ChordNames \transpose c c  { 
+                \include "ly/ily/chord-names-properties.ily"
+                \chordsSongShorterHandMidForFlats
+            }
+            \new Staff \transpose c c { 
+                \include "ly/ily/staff-properties.ily"
+                <<
+                    \structure
+                    \transpose c, c \bassline
+                >>
+            }
+        >>
+    }
+}
+
+\book {
+  \bookOutputSuffix "Standard-turnaround-for-Eb"
+    \header {
+        poet = "Eb Lead Sheet"
+        subtitle = "(Standard turnaround)"
+        instrumentName = \poet
+    }
+    \score {
+        \new StaffGroup \transpose ef, c <<
+            \new ChordNames \transpose c c  { 
+                \include "ly/ily/chord-names-properties.ily"
+                \chordsSongTopForFlats
+            }
+            \new Staff \transpose c c { 
+                \include "ly/ily/staff-properties.ily"
+                <<
+                    \structure
+                    \melodyForEb
+                >>
+            }
+            \new ChordNames \transpose c c  { 
+                \include "ly/ily/chord-names-properties.ily"
+                \chordsSongShorterHandMidForFlats
+            }
+            \new Staff \transpose c c { 
+                \include "ly/ily/staff-properties.ily"
+                <<
+                    \structure
+                    \transpose c, c \bassline
+                >>
+            }
+        >>
+    }
+}
+
