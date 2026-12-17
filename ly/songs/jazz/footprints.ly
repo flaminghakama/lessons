@@ -281,9 +281,6 @@ bassLick = \relative c {
 bassLickSub = \relative c { 
     c4 f c' ef2 ~ 8 g, | 
 }
-bassLickTurnaround = \relative c { 
-    c4 g' c e ~ 8 c g e | 
-}
 
 bassline = {
     s1*2 
@@ -301,10 +298,9 @@ bassline = {
     \bassLick
     \bassLick
 
+    \comp #12
     \bassLick
     \bassLick
-    \bassLick
-    \bassLickTurnaround
 }
 
 \header {
