@@ -126,6 +126,35 @@ structure = \relative c' {
     \bar "||"
 }
 
+structureLead = \relative c' { 
+ 
+    \key c \major
+    \tempo 4=168
+    \time 4/4
+    
+    \startSection "A"
+    \repeat volta 2 { 
+    \startRepeat
+        s1*5
+    }
+    \alternative { 
+        { s1*3 \endRepeat }
+        { s1 }
+    }
+    s1*2
+
+    \startSection "B"
+    s1*8
+
+    \startSection "A"
+    s1*8
+
+    \startSection "Interlude"
+    s1*8
+    \bar "||"
+}
+
+
 structureCoda = \relative c' { 
     \noPageBreak
     \time 4/4
@@ -138,6 +167,32 @@ structureCoda = \relative c' {
     \bar "|."
 }
 
+rehearsalMarkTweaksForLead = \relative c' { 
+    \once \override Score.MetronomeMark.extra-offset = #'( -4 . -1 )
+    \override Score.RehearsalMark.self-alignment-X = #LEFT
+
+    \override Score.RehearsalMark.extra-offset = #'( 1 . -2 )
+    % "A"
+    s1*4 \break 
+    s1*4 \break 
+    s1*3 \break 
+
+
+    \once \override Score.RehearsalMark.extra-offset = #'( -4 . -2 )
+    % "B"
+    s1*4 \break 
+    s1*4 \break 
+
+    \once \override Score.RehearsalMark.extra-offset = #'( -4 . -1 )
+    % "A"
+    s1*4 \break 
+    s1*4 \break 
+
+    \once \override Score.RehearsalMark.extra-offset = #'( -5 . 1 )
+    % "Interlude"
+    s1*4 
+
+}
 rehearsalMarkTweaksForC = \relative c' { 
     \once \override Score.MetronomeMark.extra-offset = #'( 0 . 2 )
     \override Score.RehearsalMark.self-alignment-X = #LEFT
@@ -300,6 +355,18 @@ rhythmInterlude = \relative c'' {
     \comp #12 | b4 r r2 ||
 }
 
+melodyForm = \transpose c bf, \relative c'' { 
+    a2 fs4. g8 | a4 d2 \tuplet 3/2 { cs8 d ds } | e4 d cs b8 a ~ | 2 r8 cs r d |
+    e4 d8 cs ~ 4 b8 8 | a d r fs, ~ 8 a b a ~ | 4 g fs8 e r a ~ | 1 ||
+       a8 d r fs, ~ 8 a b a ~ | 4 g fs8 e r d ~ | 2  r4 d4 || 
+
+    b' b d d | cs8 b r a ~ 4 \turn fs | g b a g8 fs ~ | 2 r8 fs4. | 
+    e4 fs a b | cs8 8 r cs  r e r cs | e4. d8 cs4 b8 a ~ | 2 r ||
+    
+    a2 fs4. g8 | a4 d2 \tuplet 3/2 { cs8 d ds } | e4 d cs b8 a ~ | 2 r8 cs r d |
+    e4 d8 cs ~ 4 b8 8 | a d r fs, ~ 8 a b a ~ | 4 g fs8 e r d | R1 ||     
+}
+
 trumpetIntroForBb = \relative c' {
     R1*2 | r2 r4 r8 fs | fs cs' cs b  a gs fs e | 
     fs8 gs a b cs2 | cs4 r8 cs ~ 2 || 
@@ -388,7 +455,6 @@ tenorHeadBForBb = \relative c'' {
 tenorHeadLastAForBb = \relative c' { 
     a2 fs4. g8 | a4 d2 \tuplet 3/2 { cs8 d ds } | e4 d cs b8 a ~ | 2 r8 cs r d |
     e4 d8 cs ~ 4 b8 8 | a d r fs, ~ 8 a b a ~ | 4 g fs8 e r d | R1 ||     
-
 }
 tenorInterludeForBb = \relative c' { 
     d8 8 4 4 4 | ds8 8 4 4 4 | d4 fs d b | cs1 | 
@@ -570,13 +636,366 @@ alto = \transpose c ef, {
 }
 
 \book {
+  \bookOutputSuffix "lead-sheet-in-C-for-C"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Concert Lead Sheet"
+        instrumentName = \poet
+        subtitle = ""
+    }
+    \score {
+        \transpose c c <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+\book {
+  \bookOutputSuffix "lead-sheet-in-C-for-Bb"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Bb Lead Sheet"
+        instrumentName = \poet
+        subtitle = ""
+    }
+    \score {
+        \transpose bf, c <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+\book {
+  \bookOutputSuffix "lead-sheet-in-C-for-Eb"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Eb Lead Sheet"
+        instrumentName = \poet
+        subtitle = ""
+    }
+    \score {
+        \transpose ef, c <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+\book {
+  \bookOutputSuffix "lead-sheet-in-Bb-for-C"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Concert Lead Sheet"
+        instrumentName = \poet
+        subtitle = "(Rhubarb key)"
+    }
+    \score {
+        \transpose c bf, <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+\book {
+  \bookOutputSuffix "lead-sheet-in-Bb-for-Bb"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Bb Lead Sheet"
+        instrumentName = \poet
+        subtitle = "(Rhubarb key)"
+    }
+    \score {
+        \transpose c bf, \transpose bf, c <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+\book {
+  \bookOutputSuffix "lead-sheet-in-Bb-for-Eb"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Eb Lead Sheet"
+        instrumentName = \poet
+        subtitle = "(Rhubarb key)"
+    }
+    \score {
+        \transpose c bf, \transpose ef, c <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+
+\book {
+  \bookOutputSuffix "lead-sheet-in-Ab-for-C"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Concert Lead Sheet"
+        instrumentName = \poet
+        subtitle = "(Jazz key)"
+    }
+    \score {
+        \transpose c af, <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+\book {
+  \bookOutputSuffix "lead-sheet-in-Ab-for-Bb"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Bb Lead Sheet"
+        instrumentName = \poet
+        subtitle = "(Jazz key)"
+    }
+    \score {
+        \transpose c af, \transpose bf, c <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+\book {
+  \bookOutputSuffix "lead-sheet-in-Ab-for-Eb"
+    \header {
+        title = \title
+        composer = \composerName
+        poet = "Eb Lead Sheet"
+        instrumentName = \poet
+        subtitle = "(Jazz key)"
+    }
+    \score {
+        \transpose c af, \transpose ef, c <<
+            \new ChordNames { 
+                \override VerticalAxisGroup.nonstaff-relatedstaff-spacing.padding = 1.5
+                \chordsHead
+                \chordsInterlude
+            }
+            \new Staff = "lead" \with {
+                \consists Merge_rests_engraver
+            } \transpose c c {
+                \include "ly/ily/staff-properties.ily"
+                \autoPageBreaksOff
+                \accidentalStyle modern-cautionary
+                <<
+                    \structureLead
+                    \rehearsalMarkTweaksForLead
+                    {
+                        \melodyForm
+                        \transpose c bf, \trumpetInterludeForBb
+                    }
+                >>
+            }
+        >>
+        \layout { 
+            short-indent = 0.25\cm
+            indent = 0.25\cm
+        }
+    }
+}
+
+
+\book {
   \bookOutputSuffix "rhythm-for-C"
     \header {
         title = \title
         composer = \composerName
         poet = "Rhythm"
         instrumentName = \poet
-        subtitle = ""
+        subtitle = "(arrangement)"
     }
     \score {
         \transpose c c <<
@@ -621,7 +1040,7 @@ alto = \transpose c ef, {
         composer = \composerName
         poet = "Bb Trumpet"
         instrumentName = \poet
-        subtitle = ""
+        subtitle = "(arrangement)"
     }
     \score {
         \transpose bf, c <<
@@ -687,7 +1106,7 @@ alto = \transpose c ef, {
         composer = \composerName
         poet = "Bb Tenor Sax"
         instrumentName = \poet
-        subtitle = ""
+        subtitle = "(arrangement)"
     }
     \score {
         \transpose bf,, c <<
@@ -753,7 +1172,7 @@ alto = \transpose c ef, {
         composer = \composerName
         poet = "Eb Alto Sax"
         instrumentName = \poet
-        subtitle = ""
+        subtitle = "(arrangement)"
     }
     \score {
         \transpose ef, c <<
